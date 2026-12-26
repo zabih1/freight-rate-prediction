@@ -1,0 +1,22 @@
+{
+  "auc_with_market_index": 0.8105396875,
+  "auc_static_load_only": 0.5596245972222222,
+  "top_feature": "log_market_index",
+  "top_feature_share": 0.7256799569497422,
+  "importance_with_mi": {
+    "log_market_index": 0.72568,
+    "delivery_lat": 0.05194,
+    "pickup_lat": 0.0428,
+    "pickup_lon": 0.03697,
+    "weight": 0.03058,
+    "circuity": 0.02685,
+    "delivery_lon": 0.02656,
+    "delta_lat": 0.01787,
+    "log_distance": 0.0153,
+    "delta_lon": 0.01355,
+    "great_circle": 0.00811,
+    "equipment_code": 0.0038,
+    "weight_missing": 0.0,
+    "weight_at_cap": 0.0
+  }
+}
