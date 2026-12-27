@@ -11,7 +11,6 @@ SCORER_DIR = ROOT / "scorer_results"
 
 VALIDATION_PREDICTIONS_PATH = ROOT / "validation_predictions.csv"
 DECEMBER_PREDICTIONS_PATH = DATA_DIR / "december_chart_inputs.csv"
-REPORT_PDF_PATH = REPORT_DIR / "freight_rate_report.pdf"
 
 TARGET = "posted_rate"
 RANDOM_STATE = 42

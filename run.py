@@ -1,4 +1,4 @@
-"""End-to-end pipeline: clean, validate, train, predict, score, plot, and build PDF report."""
+"""End-to-end pipeline: clean, validate, train, predict, score, and generate diagnostic plots."""
 from __future__ import annotations
 
 import argparse
@@ -16,7 +16,6 @@ from freight_rate.config import (
     DECEMBER_PREDICTIONS_PATH,
     FIGURE_DIR,
     OUTPUT_DIR,
-    REPORT_PDF_PATH,
     ROOT,
     SCORER_DIR,
     VALIDATION_PREDICTIONS_PATH,
@@ -35,13 +34,12 @@ from freight_rate.plots import (
     plot_diagnostics,
     plot_temporal_structure,
 )
-from freight_rate.report import build_report
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Run the full Freight Rate Prediction ML pipeline.")
     parser.add_argument("--skip-backtest", action="store_true", help="Skip 4-fold backtest and validation suite.")
-    parser.add_argument("--skip-report", action="store_true", help="Skip diagnostic figure and PDF report generation.")
+    parser.add_argument("--skip-plots", action="store_true", help="Skip diagnostic figure generation.")
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4], help="Random seeds for final ensemble.")
     return parser.parse_args()
 
@@ -169,10 +167,10 @@ def main() -> None:
     for line in proc.stdout.strip().splitlines():
         print(f"      [score.py] {line}", flush=True)
 
-    if not args.skip_report:
+    if not args.skip_plots:
         if backtest_df is None or cs_df is None or adv_payload is None:
-            raise RuntimeError("Backtest artifacts are required to build the report. Run without --skip-backtest.")
-        print("[7/7] Generating diagnostic figures and PDF report...", flush=True)
+            raise RuntimeError("Backtest artifacts are required to build diagnostic plots. Run without --skip-backtest.")
+        print("[7/7] Generating diagnostic figures and saving run summary...", flush=True)
         plot_data_quality(train, val, oof_abs_resid, FIGURE_DIR)
         plot_temporal_structure(final_model, FIGURE_DIR)
         plot_backtest_comparison(backtest_df, FIGURE_DIR)
@@ -241,8 +239,7 @@ def main() -> None:
             "dec_max_date": str(dec_out.iloc[dec_idx_max]["date"]),
         }
         (OUTPUT_DIR / "run_summary.json").write_text(json.dumps(summary, indent=2))
-        pdf_path = build_report(summary, REPORT_PDF_PATH, FIGURE_DIR, SCORER_DIR)
-        print(f"      Created PDF report: {pdf_path}", flush=True)
+        print(f"      Saved diagnostic figures to: {FIGURE_DIR}", flush=True)
 
     print("\nPipeline complete.", flush=True)
 

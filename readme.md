@@ -66,18 +66,17 @@ $$\log\!\left(\frac{\text{posted\_rate}}{\text{distance}}\right) = f_{\text{LGBM
 │   ├── features.py                         # Static load features & calendar/market features
 │   ├── model.py                            # OOF outlier screen & two-stage FreightRateModel
 │   ├── evaluate.py                         # Temporal backtests, cold-start & adversarial tests
-│   ├── plots.py                            # Diagnostic matplotlib figures
-│   └── report.py                           # ReportLab PDF report builder
+│   └── plots.py                            # Diagnostic matplotlib figures
 ├── tests/
 │   └── test_pipeline.py                    # Unit tests for cleaning, features & spline bounds
 ├── outputs/                                # Backtest CSVs, adversarial JSON & run summary
 ├── reports/
-│   ├── figures/                            # Diagnostic charts embedded in the report
+│   ├── figures/                            # Diagnostic charts
 │   └── freight_rate_report.pdf             # Full assessment PDF report (incl. December chart)
 ├── scorer_results/
 │   └── candidate_december.png              # Official December chart produced by score.py
 ├── validation_predictions.csv              # Final 12,000 validation predictions
-├── run.py                                  # End-to-end training, validation & reporting CLI
+├── run.py                                  # End-to-end training, validation & scoring CLI
 ├── score.py                                # Provided Spotter validation & chart generator
 └── requirements.txt                        # Python dependencies
 ```
@@ -98,13 +97,13 @@ python -m pip install -r requirements.txt
 pytest tests/ -q
 ```
 
-### 3. Run the Full Pipeline (Validation, Training, Predictions, Scorer & PDF Report)
+### 3. Run the Full Pipeline (Validation, Training, Predictions, Scorer & Diagnostics)
 
 ```bash
 python run.py
 ```
 
-- Fast mode (skip 4-fold backtest suite and reuse cached `outputs/*.csv` to refit final model, predictions, chart, and report):
+- Fast mode (skip 4-fold backtest suite and reuse cached `outputs/*.csv` to refit final model, predictions, chart, and diagnostic plots):
   ```bash
   python run.py --skip-backtest
   ```
